@@ -1,63 +1,15 @@
-#!/usr/bin/env python3
 """
-Godot MCP Enhanced Server
-A comprehensive MCP server for Godot Engine with advanced features for Windsurf AI
+Tool definitions for Godot MCP Enhanced Server
+All 55 MCP tools organized by category
 """
 
-import asyncio
-import json
-import os
-from typing import Any, Optional
-
-import httpx
-from mcp.server import Server
-from mcp.server.stdio import stdio_server
-from mcp.types import (
-    Tool,
-    TextContent,
-    ImageContent,
-    EmbeddedResource,
-)
-
-# Configuration
-GODOT_HOST = os.getenv("GODOT_HOST", "127.0.0.1")
-GODOT_PORT = int(os.getenv("GDAI_MCP_SERVER_PORT", "3571"))
-GODOT_BASE_URL = f"http://{GODOT_HOST}:{GODOT_PORT}"
-
-# Initialize MCP server
-app = Server("godot-mcp-enhanced")
+from mcp.types import Tool
 
 
-async def call_godot_api(endpoint: str, params: dict = None) -> dict:
-    """
-    Call Godot HTTP API endpoint with error handling
-    """
-    url = f"{GODOT_BASE_URL}{endpoint}"
-    
-    try:
-        async with httpx.AsyncClient(timeout=30.0) as client:
-            response = await client.post(url, json=params or {})
-            response.raise_for_status()
-            return response.json()
-    except httpx.HTTPError as e:
-        return {
-            "success": False,
-            "error": f"HTTP error calling Godot API: {str(e)}"
-        }
-    except Exception as e:
-        return {
-            "success": False,
-            "error": f"Error calling Godot API: {str(e)}"
-        }
-
-
-# ===== TOOL DEFINITIONS =====
-
-@app.list_tools()
-async def list_tools() -> list[Tool]:
-    """List all available MCP tools"""
+def get_all_tools() -> list[Tool]:
+    """Get all available MCP tools organized by category"""
     return [
-        # Project Tools
+        # ===== PROJECT TOOLS (5) =====
         Tool(
             name="get_project_info",
             description="Get information about the Godot project including name, version, and settings",
@@ -123,8 +75,8 @@ async def list_tools() -> list[Tool]:
                 "required": ["path"]
             }
         ),
-        
-        # Scene Tools
+
+        # ===== SCENE TOOLS (8) =====
         Tool(
             name="get_scene_tree",
             description="Get a recursive tree view of all nodes in the current scene with properties",
@@ -230,8 +182,8 @@ async def list_tools() -> list[Tool]:
                 "required": []
             }
         ),
-        
-        # Node Tools
+
+        # ===== NODE TOOLS (8) =====
         Tool(
             name="add_node",
             description="Add a new node to the current scene",
@@ -387,8 +339,8 @@ async def list_tools() -> list[Tool]:
                 "required": ["node_path"]
             }
         ),
-        
-        # Script Tools
+
+        # ===== SCRIPT TOOLS (5) =====
         Tool(
             name="get_open_scripts",
             description="Get a list of all scripts open in the editor with their contents",
@@ -479,8 +431,8 @@ async def list_tools() -> list[Tool]:
                 "required": ["file_path", "find", "replace"]
             }
         ),
-        
-        # Editor Tools
+
+        # ===== EDITOR TOOLS (5) =====
         Tool(
             name="get_godot_errors",
             description="Get all errors from Godot including script errors, runtime errors, and logs",
@@ -531,8 +483,8 @@ async def list_tools() -> list[Tool]:
                 "required": []
             }
         ),
-        
-        # Windsurf-Specific Tools
+
+        # ===== WINDSURF TOOLS (3) =====
         Tool(
             name="get_windsurf_context",
             description="Get comprehensive context about the current Godot project state for AI understanding",
@@ -551,8 +503,17 @@ async def list_tools() -> list[Tool]:
                 "required": []
             }
         ),
-        
-        # Godot Process Management Tools
+        Tool(
+            name="get_godot_status",
+            description="Get current Godot status including version, open scene, and editor state",
+            inputSchema={
+                "type": "object",
+                "properties": {},
+                "required": []
+            }
+        ),
+
+        # ===== PROCESS MANAGEMENT TOOLS (2) =====
         Tool(
             name="check_godot_running",
             description="Check if Godot editor is currently running and responsive",
@@ -581,17 +542,8 @@ async def list_tools() -> list[Tool]:
                 "required": ["project_path"]
             }
         ),
-        Tool(
-            name="get_godot_version",
-            description="Get the version of Godot that is configured or running",
-            inputSchema={
-                "type": "object",
-                "properties": {},
-                "required": []
-            }
-        ),
-        
-        # Direct File System Tools (work without Godot running)
+
+        # ===== FILE SYSTEM TOOLS (9) =====
         Tool(
             name="read_scene_file",
             description="Read and parse a .tscn scene file directly from the file system",
@@ -721,8 +673,17 @@ async def list_tools() -> list[Tool]:
                 "required": ["dir_path"]
             }
         ),
-        
-        # Runtime Operations Tools
+        Tool(
+            name="get_godot_version",
+            description="Get the version of Godot that is configured or running",
+            inputSchema={
+                "type": "object",
+                "properties": {},
+                "required": []
+            }
+        ),
+
+        # ===== RUNTIME TOOLS (10) =====
         Tool(
             name="simulate_key_press",
             description="Simulate keyboard key press for testing gameplay",
@@ -888,474 +849,3 @@ async def list_tools() -> list[Tool]:
             }
         ),
     ]
-
-
-@app.call_tool()
-async def call_tool(name: str, arguments: Any) -> list[TextContent | ImageContent]:
-    """Handle tool calls by proxying to Godot HTTP API"""
-    
-    # Map tool names to API endpoints
-    endpoint_map = {
-        # Project tools
-        "get_project_info": "/api/project/info",
-        "get_filesystem_tree": "/api/project/filesystem",
-        "search_files": "/api/project/search_files",
-        "uid_to_project_path": "/api/project/uid_to_path",
-        "project_path_to_uid": "/api/project/path_to_uid",
-        
-        # Scene tools
-        "get_scene_tree": "/api/scene/tree",
-        "get_scene_file_content": "/api/scene/file_content",
-        "create_scene": "/api/scene/create",
-        "open_scene": "/api/scene/open",
-        "delete_scene": "/api/scene/delete",
-        "add_scene": "/api/scene/add_scene",
-        "play_scene": "/api/scene/play",
-        "stop_running_scene": "/api/scene/stop",
-        
-        # Node tools
-        "add_node": "/api/node/add",
-        "delete_node": "/api/node/delete",
-        "duplicate_node": "/api/node/duplicate",
-        "move_node": "/api/node/move",
-        "update_property": "/api/node/update_property",
-        "add_resource": "/api/node/add_resource",
-        "set_anchor_preset": "/api/node/set_anchor_preset",
-        "set_anchor_values": "/api/node/set_anchor_values",
-        
-        # Script tools
-        "get_open_scripts": "/api/script/get_open_scripts",
-        "view_script": "/api/script/view",
-        "create_script": "/api/script/create",
-        "attach_script": "/api/script/attach",
-        "edit_file": "/api/script/edit_file",
-        
-        # Editor tools
-        "get_godot_errors": "/api/editor/errors",
-        "get_editor_screenshot": "/api/editor/screenshot",
-        "get_running_scene_screenshot": "/api/editor/running_scene_screenshot",
-        "execute_editor_script": "/api/editor/execute_script",
-        "clear_output_logs": "/api/editor/clear_logs",
-        
-        # Windsurf tools
-        "get_windsurf_context": "/api/windsurf/context",
-        "get_live_preview": "/api/windsurf/live_preview",
-        
-        # Runtime operations
-        "simulate_key_press": "/api/runtime/simulate_key",
-        "simulate_action": "/api/runtime/simulate_action",
-        "get_runtime_stats": "/api/runtime/get_runtime_stats",
-        "get_node_properties": "/api/runtime/get_node_properties",
-        "call_node_method": "/api/runtime/call_node_method",
-        "get_installed_plugins": "/api/runtime/get_installed_plugins",
-        "get_plugin_info": "/api/runtime/get_plugin_info",
-        "get_assets_by_type": "/api/runtime/get_assets_by_type",
-        "get_asset_info": "/api/runtime/get_asset_info",
-        "run_test_script": "/api/runtime/run_test_script",
-        "get_input_actions": "/api/runtime/get_input_actions",
-    }
-    
-    # Handle Godot process management tools (don't need Godot running)
-    if name == "check_godot_running":
-        try:
-            async with httpx.AsyncClient(timeout=2.0) as client:
-                response = await client.get(f"{GODOT_BASE_URL}/project_info")
-                return [TextContent(
-                    type="text",
-                    text=json.dumps({
-                        "success": True,
-                        "running": True,
-                        "responsive": response.status_code == 200
-                    }, indent=2)
-                )]
-        except:
-            return [TextContent(
-                type="text",
-                text=json.dumps({
-                    "success": True,
-                    "running": False,
-                    "responsive": False
-                }, indent=2)
-            )]
-    
-    if name == "launch_godot":
-        import subprocess
-        godot_exe = os.getenv("GODOT_EXECUTABLE")
-        if not godot_exe:
-            return [TextContent(
-                type="text",
-                text=json.dumps({
-                    "success": False,
-                    "error": "GODOT_EXECUTABLE environment variable not set. Please set it to your Godot executable path."
-                }, indent=2)
-            )]
-        
-        project_path = arguments.get("project_path")
-        editor_mode = arguments.get("editor_mode", True)
-        
-        try:
-            args = [godot_exe]
-            if editor_mode:
-                args.extend(["--editor", "--path", project_path])
-            else:
-                args.extend(["--path", project_path])
-            
-            process = subprocess.Popen(args, 
-                                     stdout=subprocess.PIPE, 
-                                     stderr=subprocess.PIPE,
-                                     creationflags=subprocess.CREATE_NEW_CONSOLE if os.name == 'nt' else 0)
-            
-            return [TextContent(
-                type="text",
-                text=json.dumps({
-                    "success": True,
-                    "message": f"Godot launched successfully with PID {process.pid}",
-                    "pid": process.pid,
-                    "note": "Wait a few seconds for Godot to start and the MCP server to become available"
-                }, indent=2)
-            )]
-        except Exception as e:
-            return [TextContent(
-                type="text",
-                text=json.dumps({
-                    "success": False,
-                    "error": f"Failed to launch Godot: {str(e)}"
-                }, indent=2)
-            )]
-    
-    if name == "get_godot_version":
-        import subprocess
-        godot_exe = os.getenv("GODOT_EXECUTABLE")
-        if not godot_exe:
-            return [TextContent(
-                type="text",
-                text=json.dumps({
-                    "success": False,
-                    "error": "GODOT_EXECUTABLE environment variable not set"
-                }, indent=2)
-            )]
-        
-        try:
-            result = subprocess.run([godot_exe, "--version"], 
-                                  capture_output=True, 
-                                  text=True, 
-                                  timeout=5)
-            version = result.stdout.strip()
-            return [TextContent(
-                type="text",
-                text=json.dumps({
-                    "success": True,
-                    "version": version,
-                    "executable": godot_exe
-                }, indent=2)
-            )]
-        except Exception as e:
-            return [TextContent(
-                type="text",
-                text=json.dumps({
-                    "success": False,
-                    "error": f"Failed to get Godot version: {str(e)}"
-                }, indent=2)
-            )]
-    
-    # Handle direct file system tools (work without Godot running)
-    if name in ["read_scene_file", "write_scene_file", "read_script_file", "write_script_file",
-                "read_project_settings", "update_project_settings", "create_directory", "list_directory"]:
-        
-        if name == "read_scene_file":
-            scene_path = arguments.get("scene_path", "")
-            if scene_path.startswith("res://"):
-                scene_path = scene_path.replace("res://", "./")
-            
-            try:
-                with open(scene_path, 'r', encoding='utf-8') as f:
-                    content = f.read()
-                return [TextContent(
-                    type="text",
-                    text=json.dumps({
-                        "success": True,
-                        "path": scene_path,
-                        "content": content
-                    }, indent=2)
-                )]
-            except Exception as e:
-                return [TextContent(
-                    type="text",
-                    text=json.dumps({
-                        "success": False,
-                        "error": f"Failed to read scene file: {str(e)}"
-                    }, indent=2)
-                )]
-        
-        elif name == "write_scene_file":
-            scene_path = arguments.get("scene_path", "")
-            content = arguments.get("content", "")
-            
-            if scene_path.startswith("res://"):
-                scene_path = scene_path.replace("res://", "./")
-            
-            try:
-                os.makedirs(os.path.dirname(scene_path) if os.path.dirname(scene_path) else ".", exist_ok=True)
-                with open(scene_path, 'w', encoding='utf-8') as f:
-                    f.write(content)
-                return [TextContent(
-                    type="text",
-                    text=json.dumps({
-                        "success": True,
-                        "path": scene_path,
-                        "message": "Scene file written successfully"
-                    }, indent=2)
-                )]
-            except Exception as e:
-                return [TextContent(
-                    type="text",
-                    text=json.dumps({
-                        "success": False,
-                        "error": f"Failed to write scene file: {str(e)}"
-                    }, indent=2)
-                )]
-        
-        elif name == "read_script_file":
-            script_path = arguments.get("script_path", "")
-            if script_path.startswith("res://"):
-                script_path = script_path.replace("res://", "./")
-            
-            try:
-                with open(script_path, 'r', encoding='utf-8') as f:
-                    content = f.read()
-                return [TextContent(
-                    type="text",
-                    text=json.dumps({
-                        "success": True,
-                        "path": script_path,
-                        "content": content
-                    }, indent=2)
-                )]
-            except Exception as e:
-                return [TextContent(
-                    type="text",
-                    text=json.dumps({
-                        "success": False,
-                        "error": f"Failed to read script file: {str(e)}"
-                    }, indent=2)
-                )]
-        
-        elif name == "write_script_file":
-            script_path = arguments.get("script_path", "")
-            content = arguments.get("content", "")
-            
-            if script_path.startswith("res://"):
-                script_path = script_path.replace("res://", "./")
-            
-            try:
-                os.makedirs(os.path.dirname(script_path) if os.path.dirname(script_path) else ".", exist_ok=True)
-                with open(script_path, 'w', encoding='utf-8') as f:
-                    f.write(content)
-                return [TextContent(
-                    type="text",
-                    text=json.dumps({
-                        "success": True,
-                        "path": script_path,
-                        "message": "Script file written successfully"
-                    }, indent=2)
-                )]
-            except Exception as e:
-                return [TextContent(
-                    type="text",
-                    text=json.dumps({
-                        "success": False,
-                        "error": f"Failed to write script file: {str(e)}"
-                    }, indent=2)
-                )]
-        
-        elif name == "read_project_settings":
-            project_path = arguments.get("project_path", ".")
-            settings_file = os.path.join(project_path, "project.godot")
-            
-            try:
-                with open(settings_file, 'r', encoding='utf-8') as f:
-                    content = f.read()
-                return [TextContent(
-                    type="text",
-                    text=json.dumps({
-                        "success": True,
-                        "path": settings_file,
-                        "content": content
-                    }, indent=2)
-                )]
-            except Exception as e:
-                return [TextContent(
-                    type="text",
-                    text=json.dumps({
-                        "success": False,
-                        "error": f"Failed to read project settings: {str(e)}"
-                    }, indent=2)
-                )]
-        
-        elif name == "update_project_settings":
-            project_path = arguments.get("project_path", ".")
-            settings = arguments.get("settings", {})
-            settings_file = os.path.join(project_path, "project.godot")
-            
-            try:
-                with open(settings_file, 'r', encoding='utf-8') as f:
-                    lines = f.readlines()
-                
-                for key, value in settings.items():
-                    found = False
-                    for i, line in enumerate(lines):
-                        if line.startswith(key):
-                            lines[i] = f'{key}="{value}"\n'
-                            found = True
-                            break
-                    if not found:
-                        lines.append(f'{key}="{value}"\n')
-                
-                with open(settings_file, 'w', encoding='utf-8') as f:
-                    f.writelines(lines)
-                
-                return [TextContent(
-                    type="text",
-                    text=json.dumps({
-                        "success": True,
-                        "message": "Project settings updated successfully"
-                    }, indent=2)
-                )]
-            except Exception as e:
-                return [TextContent(
-                    type="text",
-                    text=json.dumps({
-                        "success": False,
-                        "error": f"Failed to update project settings: {str(e)}"
-                    }, indent=2)
-                )]
-        
-        elif name == "create_directory":
-            dir_path = arguments.get("dir_path", "")
-            if dir_path.startswith("res://"):
-                dir_path = dir_path.replace("res://", "./")
-            
-            try:
-                os.makedirs(dir_path, exist_ok=True)
-                return [TextContent(
-                    type="text",
-                    text=json.dumps({
-                        "success": True,
-                        "path": dir_path,
-                        "message": "Directory created successfully"
-                    }, indent=2)
-                )]
-            except Exception as e:
-                return [TextContent(
-                    type="text",
-                    text=json.dumps({
-                        "success": False,
-                        "error": f"Failed to create directory: {str(e)}"
-                    }, indent=2)
-                )]
-        
-        elif name == "list_directory":
-            dir_path = arguments.get("dir_path", ".")
-            recursive = arguments.get("recursive", False)
-            
-            if dir_path.startswith("res://"):
-                dir_path = dir_path.replace("res://", "./")
-            
-            try:
-                if recursive:
-                    files = []
-                    for root, dirs, filenames in os.walk(dir_path):
-                        for filename in filenames:
-                            files.append(os.path.join(root, filename))
-                else:
-                    files = [os.path.join(dir_path, f) for f in os.listdir(dir_path)]
-                
-                return [TextContent(
-                    type="text",
-                    text=json.dumps({
-                        "success": True,
-                        "path": dir_path,
-                        "files": files,
-                        "count": len(files)
-                    }, indent=2)
-                )]
-            except Exception as e:
-                return [TextContent(
-                    type="text",
-                    text=json.dumps({
-                        "success": False,
-                        "error": f"Failed to list directory: {str(e)}"
-                    }, indent=2)
-                )]
-    
-    if name not in endpoint_map:
-        return [TextContent(
-            type="text",
-            text=json.dumps({"success": False, "error": f"Unknown tool: {name}"}, indent=2)
-        )]
-    
-    endpoint = endpoint_map[name]
-    result = await call_godot_api(endpoint, arguments or {})
-    
-    # Handle screenshot results (return as image)
-    if name in ["get_editor_screenshot", "get_running_scene_screenshot"]:
-        if result.get("success") and "data" in result:
-            screenshot_base64 = result["data"].get("screenshot", "")
-            if screenshot_base64:
-                return [
-                    TextContent(type="text", text=f"Screenshot captured successfully"),
-                    ImageContent(
-                        type="image",
-                        data=screenshot_base64,
-                        mimeType="image/png"
-                    )
-                ]
-    
-    # Handle live preview with image
-    if name == "get_live_preview":
-        if result.get("success") and "data" in result:
-            data = result["data"]
-            screenshot = data.get("screenshot", "")
-            
-            response = [
-                TextContent(
-                    type="text",
-                    text=json.dumps({
-                        "scene_tree": data.get("scene_tree"),
-                        "current_script": data.get("current_script")
-                    }, indent=2)
-                )
-            ]
-            
-            if screenshot:
-                response.append(ImageContent(
-                    type="image",
-                    data=screenshot,
-                    mimeType="image/png"
-                ))
-            
-            return response
-    
-    # Default: return JSON result
-    return [TextContent(
-        type="text",
-        text=json.dumps(result, indent=2)
-    )]
-
-def main_entry():
-    """Synchronous entry point for console script"""
-    asyncio.run(main())
-
-
-async def main():
-    """Main entry point for the MCP server"""
-    async with stdio_server() as (read_stream, write_stream):
-        await app.run(
-            read_stream,
-            write_stream,
-            app.create_initialization_options()
-        )
-
-
-if __name__ == "__main__":
-    main_entry()  # Changed this too
