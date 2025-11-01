@@ -94,7 +94,7 @@ Then in Godot:
 1. Open your project
 2. **Project → Project Settings → Plugins**
 3. Enable **Godot MCP Enhanced**
-4. Verify "MCP Enhanced" tab appears in bottom panel showing "Server Running on port 3571"
+4. Verify "MCP Enhanced" tab appears in bottom panel showing "Server Running on port 8765"
 
 #### 2. Install Python Server
 
@@ -119,7 +119,7 @@ Add to your MCP client configuration (`.mcp.json`, `.windsurf/mcp.json`, `claude
         "godot-mcp-enhanced"
       ],
       "env": {
-        "GDMCPE_SERVER_PORT": "3571"
+        "GDMCPE_SERVER_PORT": "8765"
       }
     }
   }
@@ -215,7 +215,7 @@ Configure via your MCP client's `env` section:
 
 | Variable | Default | Description |
 |----------|---------|-------------|
-| `GDMCPE_SERVER_PORT` | `3571` | Port for Godot HTTP API server |
+| `GDMCPE_SERVER_PORT` | `8765` | Port for Godot HTTP API server |
 | `GODOT_HOST` | `127.0.0.1` | Godot server host (usually localhost) |
 | `GODOT_EXECUTABLE` | _(none)_ | Path to Godot executable (for process management) |
 
@@ -234,15 +234,15 @@ uv sync
 ### "Connection refused" or "Can't connect to Godot"
 
 1. Verify Godot plugin is enabled (Project Settings → Plugins)
-2. Check "MCP Enhanced" tab in Godot shows "Server Running on port 3571"
-3. Verify port in config matches (default: 3571)
+2. Check "MCP Enhanced" tab in Godot shows "Server Running on port 8765"
+3. Verify port in config matches (default: 8765)
 4. Restart Godot
 
 ### Port Already in Use
 
 Change the port in both places:
 1. In Godot plugin config (if available)
-2. In your MCP client config: `"GDMCPE_SERVER_PORT": "3581"`
+2. In your MCP client config: `"GDMCPE_SERVER_PORT": "8775"`
 
 ### Windows Path Issues
 

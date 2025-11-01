@@ -71,7 +71,7 @@ text = "Connection"
 [node name="PortLabel" type="Label" parent="MarginContainer/VBoxContainer/InfoSection/PortInfo"]
 layout_mode = 2
 theme_override_font_sizes/font_size = 14
-text = "Port: 3571"
+text = "Port: 8765"
 
 [node name="StatsInfo" type="VBoxContainer" parent="MarginContainer/VBoxContainer/InfoSection"]
 layout_mode = 2
@@ -113,7 +113,7 @@ layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
 text = "{
-	\"GDMCPE_SERVER_PORT\": \"3571\",
+	\"GDMCPE_SERVER_PORT\": \"8765\",
 	\"AUTO_SCREENSHOT\": true
 }"
 editable = false

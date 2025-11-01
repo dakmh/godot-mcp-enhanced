@@ -167,14 +167,14 @@ Configuration is managed in `config.py`:
 from godot_mcp_enhanced.config import config
 
 # Access configuration
-print(config.godot_base_url)  # http://127.0.0.1:3571
+print(config.godot_base_url)  # http://127.0.0.1:8765
 print(config.godot_host)      # 127.0.0.1
-print(config.godot_port)      # 3571
+print(config.godot_port)      # 8765
 ```
 
 Environment variables:
 - `GODOT_HOST` - Godot server host (default: `127.0.0.1`)
-- `GDMCPE_SERVER_PORT` - Godot HTTP API port (default: `3571`)
+- `GDMCPE_SERVER_PORT` - Godot HTTP API port (default: `8765`)
 
 ---
 
@@ -256,7 +256,7 @@ uv sync
 **Port already in use**
 ```bash
 # Change GDMCPE_SERVER_PORT environment variable
-export GDMCPE_SERVER_PORT=3581
+export GDMCPE_SERVER_PORT=8775
 ```
 
 **Can't connect to Godot**

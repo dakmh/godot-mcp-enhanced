@@ -62,7 +62,7 @@ func update_config_display(config: Dictionary) -> void:
 	config_text.text = formatted_config
 
 	# Update port display
-	var port = config.get("GDMCPE_SERVER_PORT", "3571")
+	var port = config.get("GDMCPE_SERVER_PORT", "8765")
 	port_label.text = "Port: " + str(port)
 
 
@@ -109,7 +109,7 @@ func _on_restart_pressed() -> void:
 func _on_test_pressed() -> void:
 	print("[MCP Enhanced] ========================================")
 	print("[MCP Enhanced] Testing server connection...")
-	var port = current_config.get("GDMCPE_SERVER_PORT", "3571")
+	var port = current_config.get("GDMCPE_SERVER_PORT", "8765")
 	print("[MCP Enhanced] Port: " + str(port))
 
 	var url = "http://127.0.0.1:" + str(port) + "/project_info"

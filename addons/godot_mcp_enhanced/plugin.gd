@@ -68,7 +68,7 @@ func _enter_tree() -> void:
 	_create_bottom_panel()
 
 	# Start HTTP server
-	var port = int(config.get("GDMCPE_SERVER_PORT", 3571))
+	var port = int(config.get("GDMCPE_SERVER_PORT", 8765))
 	print("[Godot MCP Enhanced] Attempting to start HTTP server on port %d..." % port)
 
 	var success = http_server.start_server(port)
@@ -127,7 +127,7 @@ func _load_config() -> void:
 	else:
 		# Create default config
 		config = {
-			"GDMCPE_SERVER_PORT": "3571",
+			"GDMCPE_SERVER_PORT": "8765",
 			"AUTO_SCREENSHOT": true,
 			"SCREENSHOT_ON_SCENE_CHANGE": true,
 			"SCREENSHOT_ON_ERROR": true
@@ -409,7 +409,7 @@ func _on_server_restart_requested() -> void:
 	await get_tree().create_timer(1.0).timeout
 
 	# Start server
-	var port = int(config.get("GDMCPE_SERVER_PORT", 3571))
+	var port = int(config.get("GDMCPE_SERVER_PORT", 8765))
 	print("[Godot MCP Enhanced] Starting server on port %d..." % port)
 
 	var success = http_server.start_server(port)

@@ -11,7 +11,7 @@ class Config:
     def __init__(self):
         """Initialize configuration from environment variables"""
         self.godot_host: str = os.getenv("GODOT_HOST", "127.0.0.1")
-        self.godot_port: int = int(os.getenv("GDMCPE_SERVER_PORT", "3571"))
+        self.godot_port: int = int(os.getenv("GDMCPE_SERVER_PORT", "8765"))
 
     @property
     def godot_base_url(self) -> str:
