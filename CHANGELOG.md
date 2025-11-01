@@ -7,6 +7,129 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [1.1.0] - 2025-11-01
+
+### 🔧 Configuration Update - Port Migration & Architecture Improvements
+
+This release improves the Python server architecture and migrates to IANA-compliant ports. **Requires MCP client configuration update.**
+
+### Changed
+
+#### Port Migration
+- **Default Port**: Changed from `3571` (IANA-assigned to MegaRAD) to `8765` (unassigned)
+- **Fallback Port**: Changed from `3581` to `8775` for port conflicts
+- **Environment Variable**: `GDMCPE_SERVER_PORT` now defaults to `8765`
+- **IANA Compliance**: Moved to dynamic/private port range to avoid conflicts
+
+#### Python Server Architecture
+- **Modular Structure**: Refactored monolithic 1,357-line server into 15 focused modules
+- **Handler Registry**: Replaced 450-line if-statement chain with dynamic handler routing
+- **Package Layout**: Migrated to standard `src/` Python package structure
+- **Entry Point**: Changed from `mcp-server` to `godot-mcp-enhanced` for clarity
+
+#### Documentation Consolidation
+- **64% Reduction**: Consolidated 9 scattered files into 4 focused documents
+- **User Docs**: [README.md](README.md) - Complete setup and usage guide
+- **Developer Docs**: [python/README.md](python/README.md) - Development and contributing
+- **Single MCP Config**: Universal example works for all MCP clients
+- **Removed Duplication**: Deleted INSTALLATION.md, QUICKSTART.md, RUNNING.md, TESTING.md
+
+### Fixed
+
+- Async entry point coroutine warning (added synchronous wrapper)
+- Removed unused `pydantic` dependency
+- Path clarity in documentation (now uses full `/path/to/godot-mcp-enhanced/python`)
+- Package configuration for proper wheel building
+
+### Improved
+
+- **Code Maintainability**: 97% reduction in entry point size (1,357 → 49 lines)
+- **Handler Organization**: 9 category-based handler modules for better separation of concerns
+- **Configuration Management**: Centralized config with clear environment variable defaults
+- **Documentation Navigation**: Clear user vs developer documentation split
+
+---
+
+## Upgrade Guide
+
+### From 1.0.0 to 1.1.0
+
+**IMPORTANT**: This update requires changing your MCP client configuration due to the port change.
+
+#### 1. Update MCP Client Configuration
+
+Replace your existing `godot-mcp-enhanced` config with the new port:
+
+```json
+{
+  "mcpServers": {
+    "godot-mcp-enhanced": {
+      "command": "uv",
+      "args": [
+        "--directory",
+        "/path/to/godot-mcp-enhanced/python",
+        "run",
+        "godot-mcp-enhanced"
+      ],
+      "env": {
+        "GDMCPE_SERVER_PORT": "8765"
+      }
+    }
+  }
+}
+```
+
+**Platform-specific config locations**:
+- **Windsurf/Cursor**: `.windsurf/mcp.json` or `.cursor/mcp.json` in your project
+- **Claude Desktop (macOS)**: `~/Library/Application Support/Claude/claude_desktop_config.json`
+- **Claude Desktop (Linux)**: `~/.config/Claude/claude_desktop_config.json`
+- **Claude Desktop (Windows)**: `%APPDATA%\Claude\claude_desktop_config.json`
+
+**Windows users**: Use double backslashes in paths:
+```json
+"--directory",
+"C:\\Users\\YourName\\godot-mcp-enhanced\\python"
+```
+
+#### 2. Update Python Server
+
+```bash
+cd godot-mcp-enhanced/python
+git pull
+uv sync
+```
+
+#### 3. Verify New Port
+
+In Godot, check the **MCP Enhanced** tab shows:
+```
+Server Running on port 8765
+```
+
+If you see `3571`, restart Godot to pick up the new default.
+
+#### 4. Test Connection
+
+```bash
+# Test the new command
+uv run godot-mcp-enhanced
+
+# In your MCP client, try:
+@godot get_project_info
+```
+
+#### 5. Port Conflict Resolution
+
+If port `8765` is already in use:
+
+```json
+"env": {
+  "GDMCPE_SERVER_PORT": "8775"
+}
+```
+
+---
+
 ## [1.0.0] - 2025-01-15
 
 ### 🎉 Major Release - Runtime Operations & Multi-CLI Support
@@ -184,24 +307,27 @@ This release transforms Godot MCP Enhanced into a comprehensive AI-assisted game
    - Try `@godot simulate_action action_name="jump"`
    - Try `@godot get_runtime_stats`
 
----
+<!-- ---
 
 ## Contributing
 
-See [CONTRIBUTING.md](CONTRIBUTING.md) for how to contribute to this project.
+See [CONTRIBUTING.md](CONTRIBUTING.md) for how to contribute to this project. -->
 
 ---
 
 ## Links
 
-- **Repository**: https://github.com/Rufaty/godot-mcp-enhanced
-- **Issues**: https://github.com/Rufaty/godot-mcp-enhanced/issues
-- **Discussions**: https://github.com/Rufaty/godot-mcp-enhanced/discussions
+- **Repository**: https://github.com/dakmh/godot-mcp-enhanced
+- **Issues**: https://github.com/dakmh/godot-mcp-enhanced/issues
+- **Discussions**: https://github.com/dakmh/godot-mcp-enhanced/discussions
 - **Documentation**: [docs/](docs/)
 
----
+<!-- ---
 
+[1.1.0]: https://github.com/dakmh/godot-mcp-enhanced/releases/tag/v1.1.0
 [1.0.0]: https://github.com/Rufaty/godot-mcp-enhanced/releases/tag/v1.0.0
 [0.9.0]: https://github.com/Rufaty/godot-mcp-enhanced/releases/tag/v0.9.0
 [0.8.0]: https://github.com/Rufaty/godot-mcp-enhanced/releases/tag/v0.8.0
 [0.5.0]: https://github.com/Rufaty/godot-mcp-enhanced/releases/tag/v0.5.0
+
+-->

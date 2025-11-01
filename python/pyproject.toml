@@ -1,6 +1,6 @@
 [project]
 name = "godot-mcp-enhanced"
-version = "1.0.0"
+version = "1.1.0"
 description = "Enhanced Model Context Protocol server for Godot Engine with advanced features for AI integration"
 readme = "README.md"
 requires-python = ">=3.10"
