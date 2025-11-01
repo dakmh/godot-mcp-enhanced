@@ -106,7 +106,7 @@ python/
 All tests passed:
 - ✓ 56 tool definitions loaded successfully
 - ✓ 56 tool handlers registered correctly
-- ✓ Entry point works via `mcp-server` command
+- ✓ Entry point works via `godot-mcp-enhanced` command
 - ✓ All imports resolve correctly
 - ✓ No syntax errors in any module
 

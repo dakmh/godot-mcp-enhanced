@@ -12,7 +12,11 @@ uv pip install -e .
 ## Running
 
 ```bash
-python -m mcp_server
+# Using uv (recommended)
+uv run godot-mcp-enhanced
+
+# Or with Python directly
+python -m godot_mcp_enhanced.server
 ```
 
 ## Usage

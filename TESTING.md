@@ -56,12 +56,12 @@ Installed 29 packages in Xs
 
 **Windows**:
 ```bash
-.venv\Scripts\python.exe -c "import mcp_server; print('Success!')"
+.venv\Scripts\python.exe -c "import godot_mcp_enhanced.server; print('Success!')"
 ```
 
 **macOS/Linux**:
 ```bash
-.venv/bin/python -c "import mcp_server; print('Success!')"
+.venv/bin/python -c "import godot_mcp_enhanced.server; print('Success!')"
 ```
 
 **Expected Output**: `Success!`

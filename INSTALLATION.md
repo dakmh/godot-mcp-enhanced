@@ -67,7 +67,7 @@ uv venv
 uv pip install -e .
 
 # Test the server
-uv run python -m mcp_server --help
+uv run godot-mcp-enhanced
 ```
 
 ### 4. Configure Windsurf
@@ -80,12 +80,11 @@ Create `.windsurf\mcp.json` in your Godot project:
     "godot-mcp-enhanced": {
       "command": "uv",
       "args": [
+        "--directory",
+        "C:\\path\\to\\godot-mcp-enhanced\\python",
         "run",
-        "python",
-        "-m",
-        "mcp_server"
+        "godot-mcp-enhanced"
       ],
-      "cwd": "C:\\path\\to\\godot-mcp-enhanced\\python",
       "env": {
         "GDAI_MCP_SERVER_PORT": "3571",
         "GDAI_RUNTIME_SERVER_PORT": "3572",
@@ -157,7 +156,7 @@ uv venv
 uv pip install -e .
 
 # Test the server
-uv run python -m mcp_server
+uv run godot-mcp-enhanced
 ```
 
 ### 4. Configure Windsurf
@@ -170,12 +169,11 @@ Create `.windsurf/mcp.json`:
     "godot-mcp-enhanced": {
       "command": "uv",
       "args": [
+        "--directory",
+        "/Users/yourname/path/to/godot-mcp-enhanced/python",
         "run",
-        "python",
-        "-m",
-        "mcp_server"
+        "godot-mcp-enhanced"
       ],
-      "cwd": "/Users/yourname/path/to/godot-mcp-enhanced/python",
       "env": {
         "GDAI_MCP_SERVER_PORT": "3571",
         "GDAI_RUNTIME_SERVER_PORT": "3572",
@@ -259,12 +257,11 @@ Create `.windsurf/mcp.json`:
     "godot-mcp-enhanced": {
       "command": "uv",
       "args": [
+        "--directory",
+        "/home/yourname/path/to/godot-mcp-enhanced/python",
         "run",
-        "python",
-        "-m",
-        "mcp_server"
+        "godot-mcp-enhanced"
       ],
-      "cwd": "/home/yourname/path/to/godot-mcp-enhanced/python",
       "env": {
         "GDAI_MCP_SERVER_PORT": "3571",
         "GDAI_RUNTIME_SERVER_PORT": "3572",
@@ -292,9 +289,9 @@ Create `.windsurf/mcp.json`:
 cd godot-mcp-enhanced/python
 
 # Run server manually
-uv run python -m mcp_server
+uv run godot-mcp-enhanced
 
-# Should start without errors
+# Should start without errors (waits for MCP client connection)
 # Press Ctrl+C to stop
 ```
 
