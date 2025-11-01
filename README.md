@@ -9,15 +9,15 @@
 
 **A comprehensive Model Context Protocol (MCP) server that enables AI assistants to interact with Godot Engine in real-time**
 
-[Features](#-features) • [Quick Start](#-quick-start) • [Installation](#-installation) • [Documentation](#-documentation) • [Examples](#-examples)
+[Features](#-features) • [Quick Start](#-quick-start) • [Usage Examples](#-usage-examples) • [Documentation](#-documentation)
 
 </div>
 
 ---
 
-## 🎯 What is Godot MCP Enhanced?
+## 🎯 What is This?
 
-Godot MCP Enhanced bridges the gap between AI assistants and the Godot game engine, enabling AI to:
+Godot MCP Enhanced bridges AI assistants and the Godot game engine, enabling AI to:
 
 - 🎮 **Build complete games** from natural language descriptions
 - 🖼️ **See your editor** through real-time screenshots
@@ -30,12 +30,7 @@ Godot MCP Enhanced bridges the gap between AI assistants and the Godot game engi
 
 ### Why Use This?
 
-Traditional AI coding assistants can write code, but they can't:
-- See what your game looks like
-- Understand your scene structure
-- Use your project's assets
-- Test if the game actually works
-- Debug runtime issues
+Traditional AI coding assistants can write code, but they can't see what your game looks like, understand your scene structure, use your project's assets, or test if the game actually works.
 
 **Godot MCP Enhanced solves all of these problems.**
 
@@ -43,69 +38,27 @@ Traditional AI coding assistants can write code, but they can't:
 
 ## ✨ Features
 
-### 🎬 Scene & Node Operations
-- Create, open, delete, and manage scenes
-- Add, delete, duplicate, move, and configure nodes
-- Modify any node property with type safety
-- Add and configure resources (textures, shapes, materials)
-- Live preview - see changes instantly
+### Core Capabilities
 
-### 💻 Script Operations
-- Create, view, edit, and attach GDScript files
-- Regex-powered find & replace across files
-- Syntax validation before execution
-- Run arbitrary GDScript in editor context
-- View all open scripts with content
+- **56 MCP Tools** - Comprehensive API covering all aspects of Godot development
+- **Scene & Node Operations** - Create, modify, and manage scenes and nodes
+- **Script Management** - Create, edit, and attach GDScript files
+- **Asset Discovery** - AI automatically finds and uses your sprites, models, and sounds
+- **Live Screenshots** - Capture editor and runtime views for visual feedback
+- **Runtime Testing** - Simulate input and test gameplay automatically
+- **Performance Monitoring** - Real-time FPS, memory, and draw call stats
+- **Plugin Detection** - Auto-detect and use installed Godot plugins
+- **Error Reporting** - Capture and debug script and runtime errors
 
-### 🎮 Runtime Operations (NEW!)
-- **Input Simulation** - Test keyboard, mouse, and actions automatically
-- **Asset Discovery** - AI finds and uses all your project assets
-- **Plugin Detection** - Automatically detect and use installed plugins
-- **Runtime Debugging** - Inspect node properties during gameplay
-- **Performance Monitoring** - Real-time FPS, memory, draw call stats
-- **Automated Testing** - Run test scripts and verify results
-- **Method Calling** - Call node methods for testing and debugging
+### Supported AI Tools
 
-### 🐛 Debugging & Analysis
-- Capture script errors, runtime errors, and stack traces
-- Monitor all Godot output in real-time
-- Performance metrics (FPS, memory, draw calls)
-- Scene analysis and validation
-- AI-powered optimization suggestions
-
-### � PFile & Project Management
-- Recursive filesystem tree view
-- Fuzzy file search
-- UID management (Godot 4.4+)
-- Dependency analysis
-- Recent files tracking
-
-### 🖼️ Screenshot System
-- Capture editor window
-- Capture running game viewport
-- Auto-capture on scene changes and errors
-- Base64 encoding for instant AI vision
-
-### 🚀 Process Management
-- Auto-detect Godot installation
-- Launch Godot automatically when needed
-- Direct file access (works without Godot running)
-- Modify project settings programmatically
-
----
-
-## 🛠️ Supported AI Tools
-
-Godot MCP Enhanced works with any MCP-compatible AI tool:
-
-- ✅ **Kiro IDE**
-- ✅ **Claude Desktop**
-- ✅ **Claude Code CLI**
-- ✅ **Cursor**
-- ✅ **Windsurf**
-- ✅ **Gemini CLI**
-- ✅ **Aider**
-- ✅ **Continue**
+Works with any MCP-compatible AI client:
+- ✅ **Windsurf** - Full MCP support
+- ✅ **Claude Desktop** - Native MCP integration
+- ✅ **Claude Code CLI** - Command-line MCP
+- ✅ **Cursor** - MCP-enabled editor
+- ✅ **Kiro IDE** - Godot-focused AI editor
+- ✅ **Continue**, **Aider**, **Gemini CLI** - MCP support
 - ✅ Any MCP-compatible client
 
 ---
@@ -114,49 +67,58 @@ Godot MCP Enhanced works with any MCP-compatible AI tool:
 
 ### Prerequisites
 
-1. **Godot Engine 4.2+** - [Download](https://godotengine.org/download)
-2. **Python 3.10+** - [Download](https://www.python.org/downloads/)
-3. **uv** (Python package manager):
-   ```bash
-   # Windows
-   powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"
+- **Godot Engine 4.2+** - [Download](https://godotengine.org/download)
+- **Python 3.10+** - [Download](https://www.python.org/downloads/)
+- **uv** (Python package manager):
+  ```bash
+  # Windows
+  powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"
 
-   # macOS/Linux
-   curl -LsSf https://astral.sh/uv/install.sh | sh
-   ```
+  # macOS/Linux
+  curl -LsSf https://astral.sh/uv/install.sh | sh
+  ```
 
 ### Installation (5 minutes)
 
 #### 1. Install Godot Plugin
 
-1. Download or clone this repository
-2. Copy `addons/godot_mcp_enhanced/` to your Godot project's `addons/` folder
-3. Open your project in Godot
-4. Go to **Project → Project Settings → Plugins**
-5. Enable **Godot MCP Enhanced**
-6. Check the bottom panel for "MCP Enhanced" tab - it should show "Server Running on port 3571"
+```bash
+# Clone or download this repository
+git clone https://github.com/dakmh/godot-mcp-enhanced.git
+
+# Copy plugin to your Godot project
+cp -r godot-mcp-enhanced/addons/godot_mcp_enhanced your-project/addons/
+```
+
+Then in Godot:
+1. Open your project
+2. **Project → Project Settings → Plugins**
+3. Enable **Godot MCP Enhanced**
+4. Verify "MCP Enhanced" tab appears in bottom panel showing "Server Running on port 3571"
 
 #### 2. Install Python Server
 
 ```bash
 cd godot-mcp-enhanced/python
-uv venv
-uv pip install -e .
+uv sync
 ```
 
-#### 3. Configure Your AI Tool
+#### 3. Configure Your MCP Client
 
-**For Kiro IDE** - Create `.kiro/settings/mcp.json` in your project:
+Add to your MCP client configuration (`.mcp.json`, `.windsurf/mcp.json`, `claude_desktop_config.json`, etc.):
 
 ```json
 {
   "mcpServers": {
     "godot-mcp-enhanced": {
       "command": "uv",
-      "args": ["run", "python", "-m", "mcp_server"],
-      "cwd": "D:/path/to/godot-mcp-enhanced/python",
+      "args": [
+        "--directory",
+        "/path/to/godot-mcp-enhanced/python",
+        "run",
+        "godot-mcp-enhanced"
+      ],
       "env": {
-        "GODOT_HOST": "127.0.0.1",
         "GDMCPE_SERVER_PORT": "3571"
       }
     }
@@ -164,45 +126,37 @@ uv pip install -e .
 }
 ```
 
-**For Claude Desktop** - In Claude Desktop, go to Setting > Developer > Edit Config which will open the directory the config file is in. Then open `claude_desktop_config.json` in your favorite text editor and add the following config.
+**Important**: Replace `/path/to/godot-mcp-enhanced/python` with your actual path:
+- Windows: `"C:\\Users\\YourName\\godot-mcp-enhanced\\python"` (use `\\`)
+- macOS/Linux: `"/home/yourname/godot-mcp-enhanced/python"`
 
-```json
-{
-    "mcpServers":{
-        "godot-mcp-enhanced": {
-            "command": "uv",
-            "args":["--directory", "D:/path/to/godot-mcp-enhanced/python", "run", "mcp-server"],
-            "env": {
-                "GODOT_HOST": "127.0.0.1",
-                "GDAI_MCP_SERVER_PORT": "3571"
-            }
-        }
-    }
-}
-```
-
-**For other tools**, see [CLI Setup Guide](docs/CLI_SETUP.md).
+**Platform Notes**:
+- **Windows**: In `.windsurf\mcp.json` (in your Godot project root)
+- **macOS**: `~/Library/Application Support/Claude/claude_desktop_config.json` for Claude Desktop
+- **Linux**: `~/.config/Claude/claude_desktop_config.json` for Claude Desktop
+- **Windsurf/Cursor**: `.windsurf/mcp.json` or `.cursor/mcp.json` in your project
 
 #### 4. Test It!
 
-Restart your AI tool and try:
+Restart your AI client and try:
 
 ```
 @godot get_project_info
 @godot get_editor_screenshot
-@godot create a simple player scene with a sprite and collision
+@godot Create a simple 2D player scene with sprite and collision
 ```
 
 ---
 
-## 📊 What Can You Build?
+## 💡 Usage Examples
 
 ### Example 1: Complete Platformer
+
 ```
 Create a 2D platformer with:
 - Player character that can move and jump
 - 3 enemy types with different behaviors
-- Collectible coins
+- Collectible coins with particle effects
 - Main menu and game over screen
 - Background music and sound effects
 
@@ -217,195 +171,116 @@ Use any sprites you find in my project.
 - Test gameplay with input simulation
 - Provide screenshots at each step
 
-### Example 2: 3D Adventure Game
-```
-I have a knight model and sword model in my project.
-Create a 3D character controller with:
-- WASD movement
-- Mouse look camera
-- Attack animation when clicking
-- Health system
-```
+### Example 2: Inventory System
 
-**AI will**:
-- Find your 3D models
-- Set up CharacterBody3D
-- Create camera controller
-- Implement combat system
-- Test with simulated input
-
-### Example 3: Dialogue System
 ```
-I have the Dialogue Manager plugin installed.
-Create a conversation system with:
-- NPC that shows dialogue when approached
-- Multiple dialogue branches
-- Character portraits
+I have item icons in res://assets/items/
+Create an inventory system with:
+- Grid-based UI that shows items
+- Drag and drop functionality
+- Item tooltips
+- Save/load system
 ```
 
 **AI will**:
-- Detect your plugin
-- Use plugin nodes
-- Create dialogue resources
-- Implement interaction system
-- Test the dialogue flow
+- Find all your item icons
+- Create inventory UI with proper layout
+- Implement drag-drop logic
+- Add data persistence
+- Test the full workflow
+
+### Example 3: Enemy AI
+
+```
+I have an enemy sprite at res://sprites/slime.png
+Create an enemy that:
+- Patrols between two points
+- Chases player when nearby
+- Has health and takes damage
+- Dies with animation
+```
+
+**AI will**:
+- Use your existing sprite
+- Create state machine for AI
+- Implement detection and pathfinding
+- Add health system
+- Test behavior with input simulation
 
 ---
 
-## 📚 Documentation
+## 🔧 Environment Variables
 
-### Getting Started
-- **[Quick Start](#-quick-start)** - Get running in 5 minutes
-- **[Installation Guide](INSTALLATION.md)** - Detailed setup instructions
-- **[Quick Start Guide](QUICKSTART.md)** - Step-by-step first project
+Configure via your MCP client's `env` section:
 
-### Feature Guides
-- **[Examples](docs/EXAMPLES.md)** - Real-world usage examples
-- **[AI Instructions](AI_INSTRUCTIONS.md)** - Comprehensive guide for AI assistants
-
-### Reference
-- **[Changelog](CHANGELOG.md)** - Version history
-- **[Testing Guide](TESTING.md)** - Verification procedures
-
----
-
-## 🎮 Key Capabilities
-
-### 62+ Tools Available
-
-| Category | Tools | Description |
-|----------|-------|-------------|
-| **Scene Operations** | 8 | Create, open, delete, play scenes |
-| **Node Operations** | 8 | Add, delete, move, configure nodes |
-| **Script Operations** | 6 | Create, edit, attach scripts |
-| **Runtime Operations** | 11 | Input simulation, asset discovery, testing |
-| **Debugging** | 5 | Error tracking, performance monitoring |
-| **File Operations** | 10 | Read, write, search files |
-| **Project Management** | 8 | Project info, filesystem, dependencies |
-| **Editor Control** | 6 | Screenshots, execution, logs |
-
-### Asset-Aware Development
-
-AI can discover and use ALL your project assets:
-
-```
-@godot get_assets_by_type asset_type="texture"
-# Returns: ["res://sprites/player.png", "res://sprites/enemy.png", ...]
-
-@godot get_assets_by_type asset_type="audio"
-# Returns: ["res://sounds/jump.wav", "res://music/theme.ogg", ...]
-```
-
-Then automatically use them in scenes!
-
-### Plugin Integration
-
-AI detects and uses installed plugins:
-
-```
-@godot get_installed_plugins
-# Returns: [{"name": "dialogue_manager", "enabled": true}, ...]
-
-@godot get_plugin_info plugin_name="dialogue_manager"
-# Returns: {"nodes": ["DialogueLabel", "DialogueManager"], ...}
-```
-
-Then uses plugin nodes in your scenes!
-
-### Automated Testing
-
-AI can test your game automatically:
-
-```
-@godot play_scene path="res://scenes/game.tscn"
-@godot simulate_action action_name="move_right" pressed=true
-@godot get_node_properties node_path="Player"
-@godot get_running_scene_screenshot
-@godot stop_running_scene
-```
-
----
-
-## 🎯 Best Practices
-
-### 1. Start with Context
-```
-@godot get_windsurf_context
-```
-Let AI understand your project before making changes.
-
-### 2. Request Screenshots
-```
-@godot show me the current scene with a screenshot
-```
-Visual feedback helps AI understand what's happening.
-
-### 3. Incremental Development
-```
-@godot create the player node, then show me a screenshot
-```
-Build step-by-step and verify each change.
-
-### 4. Use Asset Discovery
-```
-@godot find all my sprites and create a game using them
-```
-Let AI discover and use your existing assets.
-
-### 5. Test Automatically
-```
-@godot test the player movement with input simulation
-```
-Verify gameplay works without manual testing.
+| Variable | Default | Description |
+|----------|---------|-------------|
+| `GDMCPE_SERVER_PORT` | `3571` | Port for Godot HTTP API server |
+| `GODOT_HOST` | `127.0.0.1` | Godot server host (usually localhost) |
+| `GODOT_EXECUTABLE` | _(none)_ | Path to Godot executable (for process management) |
 
 ---
 
 ## 🐛 Troubleshooting
 
-### Plugin Not Showing Up
-- Ensure copied to `res://addons/godot_mcp_enhanced/`
-- Enable in Project Settings → Plugins
-- Restart Godot
+### "ModuleNotFoundError: No module named 'mcp'"
 
-### Connection Refused
-- Check MCP Enhanced tab shows "Server Running"
-- Verify port 3571 is not in use
-- Check firewall settings
+Dependencies not installed. Run:
+```bash
+cd godot-mcp-enhanced/python
+uv sync
+```
 
-### Screenshots Not Working
-- Godot editor must be open and visible
-- Requires Godot 4.2+ for DisplayServer API
-- Check AUTO_SCREENSHOT is enabled
+### "Connection refused" or "Can't connect to Godot"
 
-### AI Tool Not Detecting Server
-- Ensure Python server is running
-- Check MCP config has correct paths
-- Restart AI tool after config changes
+1. Verify Godot plugin is enabled (Project Settings → Plugins)
+2. Check "MCP Enhanced" tab in Godot shows "Server Running on port 3571"
+3. Verify port in config matches (default: 3571)
+4. Restart Godot
 
-For more help, see [Testing Guide](TESTING.md).
+### Port Already in Use
+
+Change the port in both places:
+1. In Godot plugin config (if available)
+2. In your MCP client config: `"GDMCPE_SERVER_PORT": "3581"`
+
+### Windows Path Issues
+
+Use double backslashes in JSON:
+```json
+"--directory",
+"C:\\Users\\YourName\\godot-mcp-enhanced\\python"
+```
+
+---
+
+## 📚 Documentation
+
+### For Users
+- **[This README](#)** - Complete setup and usage guide
+- **[CHANGELOG.md](CHANGELOG.md)** - Version history and changes
+
+### For Developers
+- **[python/README.md](python/README.md)** - Development setup, testing, contributing
+- **[docs/REFACTORING.md](docs/REFACTORING.md)** - Architecture and refactoring details
 
 ---
 
 ## 🤝 Contributing
 
-Contributions are welcome!
+Contributions are welcome! Please:
+
+1. Fork the repository
+2. Create a feature branch (`git checkout -b feature/amazing-feature`)
+3. Make your changes
+4. Run tests (see [python/README.md](python/README.md))
+5. Commit (`git commit -m 'Add amazing feature'`)
+6. Push (`git push origin feature/amazing-feature`)
+7. Open a Pull Request
 
 ### Development Setup
 
-```bash
-# Clone repository
-git clone https://github.com/Rufaty/godot-mcp-enhanced.git
-cd godot-mcp-enhanced
-
-# Install Python dependencies
-cd python
-uv venv
-uv pip install -e ".[dev]"
-
-# Run tests
-pytest
-python test_connection.py
-```
+See [python/README.md](python/README.md) for detailed development instructions.
 
 ---
 
@@ -417,24 +292,26 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 
 ## 🙏 Acknowledgments
 
-- **Godot Engine** - Amazing open-source game engine
-- **Anthropic** - Model Context Protocol specification
-- **Community** - All contributors and users
+- Built on [Model Context Protocol](https://modelcontextprotocol.io/) by Anthropic
+- Powered by [Godot Engine](https://godotengine.org/)
+- Inspired by the amazing Godot and AI communities
 
 ---
 
-## 📞 Support
+## 🔗 Links
 
-- **Issues**: [GitHub Issues](https://github.com/Rufaty/godot-mcp-enhanced/issues)
-- **Discussions**: [GitHub Discussions](https://github.com/Rufaty/godot-mcp-enhanced/discussions)
-- **Documentation**: [Full Docs](docs/)
+- **GitHub**: [github.com/dakmh/godot-mcp-enhanced](https://github.com/dakmh/godot-mcp-enhanced)
+- **Issues**: [Report a bug or request a feature](https://github.com/dakmh/godot-mcp-enhanced/issues)
+- **Discussions**: [Join the conversation](https://github.com/dakmh/godot-mcp-enhanced/discussions)
+- **MCP Docs**: [modelcontextprotocol.io](https://modelcontextprotocol.io/)
+- **Godot Docs**: [docs.godotengine.org](https://docs.godotengine.org/)
 
 ---
 
 <div align="center">
 
-**Built with the help of Claude**
+**Ready to build games with AI! 🎮🤖**
 
-[⬆ Back to Top](#godot-mcp-enhanced)
+Made with ❤️ for the Godot community
 
 </div>

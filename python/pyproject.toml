@@ -23,10 +23,10 @@ dependencies = [
 ]
 
 [project.urls]
-Homepage = "https://github.com/yourusername/godot-mcp-enhanced"
-Documentation = "https://github.com/yourusername/godot-mcp-enhanced/blob/main/README.md"
-Repository = "https://github.com/yourusername/godot-mcp-enhanced"
-Issues = "https://github.com/yourusername/godot-mcp-enhanced/issues"
+Homepage = "https://github.com/dakmh/godot-mcp-enhanced"
+Documentation = "https://github.com/dakmh/godot-mcp-enhanced/blob/main/README.md"
+Repository = "https://github.com/dakmh/godot-mcp-enhanced"
+Issues = "https://github.com/dakmh/godot-mcp-enhanced/issues"
 
 [project.scripts]
 godot-mcp-enhanced = "godot_mcp_enhanced.server:main"
