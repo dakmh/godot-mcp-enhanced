@@ -98,7 +98,7 @@ Traditional AI coding assistants can write code, but they can't:
 
 Godot MCP Enhanced works with any MCP-compatible AI tool:
 
-- ✅ **Kiro IDE** 
+- ✅ **Kiro IDE**
 - ✅ **Claude Desktop**
 - ✅ **Claude Code CLI**
 - ✅ **Cursor**
@@ -120,7 +120,7 @@ Godot MCP Enhanced works with any MCP-compatible AI tool:
    ```bash
    # Windows
    powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"
-   
+
    # macOS/Linux
    curl -LsSf https://astral.sh/uv/install.sh | sh
    ```
@@ -157,7 +157,7 @@ uv pip install -e .
       "cwd": "D:/path/to/godot-mcp-enhanced/python",
       "env": {
         "GODOT_HOST": "127.0.0.1",
-        "GDAI_MCP_SERVER_PORT": "3571"
+        "GDMCPE_SERVER_PORT": "3571"
       }
     }
   }

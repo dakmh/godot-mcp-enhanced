@@ -62,8 +62,7 @@ Create/edit `.windsurf/mcp.json` in your project:
         "godot-mcp-enhanced"
       ],
       "env": {
-        "GDAI_MCP_SERVER_PORT": "3571",
-        "GDAI_RUNTIME_SERVER_PORT": "3572"
+        "GDMCPE_SERVER_PORT": "3571",
       }
     }
   }
@@ -83,8 +82,7 @@ Create/edit `.windsurf/mcp.json` in your project:
         "godot-mcp-enhanced"
       ],
       "env": {
-        "GDAI_MCP_SERVER_PORT": "3571",
-        "GDAI_RUNTIME_SERVER_PORT": "3572"
+        "GDMCPE_SERVER_PORT": "3571",
       }
     }
   }
@@ -107,7 +105,7 @@ Edit `%APPDATA%\Claude\claude_desktop_config.json` (Windows) or `~/Library/Appli
         "godot-mcp-enhanced"
       ],
       "env": {
-        "GDAI_MCP_SERVER_PORT": "3571"
+        "GDMCPE_SERVER_PORT": "3571"
       }
     }
   }
@@ -166,8 +164,7 @@ Configure these via your MCP client config:
 
 | Variable | Default | Description |
 |----------|---------|-------------|
-| `GDAI_MCP_SERVER_PORT` | 3571 | Port for Godot HTTP API |
-| `GDAI_RUNTIME_SERVER_PORT` | 3572 | Port for runtime operations |
+| `GDMCPE_SERVER_PORT` | 3571 | Port for Godot HTTP API |
 | `GODOT_HOST` | 127.0.0.1 | Godot server host |
 | `GODOT_EXECUTABLE` | (none) | Path to Godot executable (for process management) |
 

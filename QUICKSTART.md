@@ -14,7 +14,7 @@ Before starting, install:
    ```bash
    # Windows
    powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"
-   
+
    # macOS/Linux
    curl -LsSf https://astral.sh/uv/install.sh | sh
    ```
@@ -77,7 +77,7 @@ Create `.kiro/settings/mcp.json` in your Godot project root:
       "cwd": "D:/path/to/godot-mcp-enhanced/python",
       "env": {
         "GODOT_HOST": "127.0.0.1",
-        "GDAI_MCP_SERVER_PORT": "3571"
+        "GDMCPE_SERVER_PORT": "3571"
       }
     }
   }
@@ -99,7 +99,7 @@ Edit `~/Library/Application Support/Claude/claude_desktop_config.json` (macOS) o
       "cwd": "/path/to/godot-mcp-enhanced/python",
       "env": {
         "GODOT_HOST": "127.0.0.1",
-        "GDAI_MCP_SERVER_PORT": "3571"
+        "GDMCPE_SERVER_PORT": "3571"
       }
     }
   }

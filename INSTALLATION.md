@@ -86,8 +86,7 @@ Create `.windsurf\mcp.json` in your Godot project:
         "godot-mcp-enhanced"
       ],
       "env": {
-        "GDAI_MCP_SERVER_PORT": "3571",
-        "GDAI_RUNTIME_SERVER_PORT": "3572",
+        "GDMCPE_SERVER_PORT": "3571",
         "AUTO_SCREENSHOT": "true"
       }
     }
@@ -175,8 +174,7 @@ Create `.windsurf/mcp.json`:
         "godot-mcp-enhanced"
       ],
       "env": {
-        "GDAI_MCP_SERVER_PORT": "3571",
-        "GDAI_RUNTIME_SERVER_PORT": "3572",
+        "GDMCPE_SERVER_PORT": "3571",
         "AUTO_SCREENSHOT": "true"
       }
     }
@@ -263,8 +261,7 @@ Create `.windsurf/mcp.json`:
         "godot-mcp-enhanced"
       ],
       "env": {
-        "GDAI_MCP_SERVER_PORT": "3571",
-        "GDAI_RUNTIME_SERVER_PORT": "3572",
+        "GDMCPE_SERVER_PORT": "3571",
         "AUTO_SCREENSHOT": "true"
       }
     }
@@ -402,7 +399,7 @@ If port 3571 is in use:
 1. Edit `godot_mcp_config.json`:
    ```json
    {
-     "GDAI_MCP_SERVER_PORT": "3581"
+     "GDMCPE_SERVER_PORT": "3581"
    }
    ```
 

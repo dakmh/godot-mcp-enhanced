@@ -30,7 +30,7 @@ cd godot-mcp-enhanced/python
 uv venv
 ```
 
-**Expected Output**: 
+**Expected Output**:
 ```
 Using CPython 3.x.x interpreter at: ...
 Creating virtual environment at: .venv
@@ -92,7 +92,7 @@ Installed 29 packages in Xs
 3. Find "Godot MCP Enhanced" in the list
 4. Click the checkbox to enable it
 
-**Expected Result**: 
+**Expected Result**:
 - No errors in the Output tab
 - "MCP Enhanced" tab appears in the bottom panel
 
@@ -159,7 +159,7 @@ All tests passed!
       "args": ["-m", "mcp_server"],
       "cwd": "D:/CascadeProjects/godot-mcp-enhanced/python",
       "env": {
-        "GDAI_MCP_SERVER_PORT": "3571"
+        "GDMCPE_SERVER_PORT": "3571"
       }
     }
   }
@@ -225,7 +225,7 @@ In Windsurf/Cursor:
 **Solution**: Change the port in `godot_mcp_config.json`:
 ```json
 {
-  "GDAI_MCP_SERVER_PORT": "3581"
+  "GDMCPE_SERVER_PORT": "3581"
 }
 ```
 
@@ -313,5 +313,5 @@ If tests fail:
 
 ---
 
-**Last Updated**: October 14, 2025  
+**Last Updated**: October 14, 2025
 **Version**: 1.0.0

@@ -32,9 +32,9 @@ var start_time: float = 0.0
 func _ready() -> void:
 	if not Engine.is_editor_hint():
 		return
-	
+
 	start_time = Time.get_ticks_msec() / 1000.0
-	
+
 	# Connect signals
 	restart_button.pressed.connect(_on_restart_pressed)
 	test_button.pressed.connect(_on_test_pressed)
@@ -47,7 +47,7 @@ func _ready() -> void:
 	kiro_guide_button.pressed.connect(_on_kiro_guide_pressed)
 	windsurf_guide_button.pressed.connect(_on_windsurf_guide_pressed)
 	ai_instructions_button.pressed.connect(_on_ai_instructions_pressed)
-	
+
 	# Start update timer
 	var timer = Timer.new()
 	timer.wait_time = 1.0
@@ -60,9 +60,9 @@ func update_config_display(config: Dictionary) -> void:
 	current_config = config
 	var formatted_config = JSON.stringify(config, "\t", false)
 	config_text.text = formatted_config
-	
+
 	# Update port display
-	var port = config.get("GDAI_MCP_SERVER_PORT", "3571")
+	var port = config.get("GDMCPE_SERVER_PORT", "3571")
 	port_label.text = "Port: " + str(port)
 
 
@@ -90,7 +90,7 @@ func increment_request_count() -> void:
 func _update_stats() -> void:
 	# Update request count
 	requests_label.text = "Requests: " + str(request_count)
-	
+
 	# Update uptime
 	var uptime = Time.get_ticks_msec() / 1000.0 - start_time
 	var hours = int(uptime / 3600)
@@ -109,9 +109,9 @@ func _on_restart_pressed() -> void:
 func _on_test_pressed() -> void:
 	print("[MCP Enhanced] ========================================")
 	print("[MCP Enhanced] Testing server connection...")
-	var port = current_config.get("GDAI_MCP_SERVER_PORT", "3571")
+	var port = current_config.get("GDMCPE_SERVER_PORT", "3571")
 	print("[MCP Enhanced] Port: " + str(port))
-	
+
 	var url = "http://127.0.0.1:" + str(port) + "/project_info"
 	print("[MCP Enhanced] Test URL: " + url)
 	print("[MCP Enhanced] ")
@@ -121,14 +121,14 @@ func _on_test_pressed() -> void:
 	print("[MCP Enhanced]   3. Check if port " + str(port) + " is already in use")
 	print("[MCP Enhanced]   4. Try disabling/re-enabling the plugin")
 	print("[MCP Enhanced] ========================================")
-	
+
 	OS.shell_open(url)
 
 
 func _on_copy_kiro_pressed() -> void:
 	var python_path = "path/to/python/.venv/Scripts/python.exe"  # User needs to update
 	var cwd_path = "path/to/godot-mcp-enhanced/python"  # User needs to update
-	
+
 	var mcp_config = {
 		"mcpServers": {
 			"godot-mcp-enhanced": {
@@ -139,7 +139,7 @@ func _on_copy_kiro_pressed() -> void:
 			}
 		}
 	}
-	
+
 	DisplayServer.clipboard_set(JSON.stringify(mcp_config, "\t", false))
 	print("[MCP Enhanced] Kiro IDE configuration copied to clipboard!")
 	print("[MCP Enhanced] Remember to update the 'command' and 'cwd' paths!")
@@ -148,7 +148,7 @@ func _on_copy_kiro_pressed() -> void:
 func _on_copy_windsurf_pressed() -> void:
 	var python_path = "path/to/python/.venv/Scripts/python.exe"
 	var cwd_path = "path/to/godot-mcp-enhanced/python"
-	
+
 	var mcp_config = {
 		"mcpServers": {
 			"godot-mcp-enhanced": {
@@ -159,7 +159,7 @@ func _on_copy_windsurf_pressed() -> void:
 			}
 		}
 	}
-	
+
 	DisplayServer.clipboard_set(JSON.stringify(mcp_config, "\t", false))
 	print("[MCP Enhanced] Windsurf configuration copied to clipboard!")
 	print("[MCP Enhanced] Remember to update the 'command' and 'cwd' paths!")
@@ -168,7 +168,7 @@ func _on_copy_windsurf_pressed() -> void:
 func _on_copy_cursor_pressed() -> void:
 	var python_path = "path/to/python/.venv/Scripts/python.exe"
 	var cwd_path = "path/to/godot-mcp-enhanced/python"
-	
+
 	var mcp_config = {
 		"mcpServers": {
 			"godot-mcp-enhanced": {
@@ -179,7 +179,7 @@ func _on_copy_cursor_pressed() -> void:
 			}
 		}
 	}
-	
+
 	DisplayServer.clipboard_set(JSON.stringify(mcp_config, "\t", false))
 	print("[MCP Enhanced] Cursor configuration copied to clipboard!")
 	print("[MCP Enhanced] Remember to update the 'command' and 'cwd' paths!")
